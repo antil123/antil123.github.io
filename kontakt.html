@@ -225,6 +225,91 @@ footer.service-footer .footer-contact a:visited {
 <label class="consent"><input id="wantsContact" name="wants_contact" required="" type="checkbox" value="Ja"/><span>Jag är intresserad av att bli kontaktad av Vallgraven med anledning av mitt meddelande. *</span></label>
 <button class="submit" type="submit">Skicka kontaktförfrågan</button>
 <p class="notice">* Obligatoriska fält.</p>
+<p id="contact-status" role="status"></p>
+<p><a id="contact-email" href="mailto:info@vallgraven.nu">Skicka via e-post</a> <button id="contact-copy" type="button" hidden>Kopiera meddelandet</button></p>
+<textarea id="contact-copy-text" aria-label="Meddelandet att kopiera" readonly hidden></textarea>
 </form></div></section></main>
 <footer class="footer"><div class="foot-inner"><div><span class="brand" style="color:white">VALLGRAVEN<small>GÖTEBORG</small></span><p style="margin-top:22px">Järntorget 8, våning 3, 413 04 Göteborg</p><p class="footer-contact" style="margin:6px 0 14px;line-height:1.9">E-post: <a href="mailto:info@vallgraven.nu">info@vallgraven.nu</a></p></div><div><a class="privacy-link" href="integritetspolicy.html">INTEGRITETSPOLICY</a><button class="cookie-settings-trigger" data-cookie-settings="" style="display:block;margin-top:12px;text-align:left" type="button">Cookieinställningar</button></div></div></footer><div class="cookie-overlay" hidden="" id="cookie-overlay"></div><section aria-labelledby="cookie-title" aria-modal="true" class="cookie-panel" hidden="" id="cookie-panel" role="dialog"><h2 id="cookie-title">Vi värnar er integritet</h2><p>Vi använder nödvändiga funktioner för att webbplatsen ska fungera och för att spara ert val. Ni kan själv välja om ni även vill tillåta valfria cookies. Inga valfria cookies aktiveras innan ni godkänner dem.</p><label class="cookie-choice"><input checked="" disabled="" type="checkbox"/> Nödvändiga – alltid aktiva</label><label class="cookie-choice"><input id="cookie-optional" type="checkbox"/> Valfria cookies – endast med ert godkännande</label><div class="cookie-actions"><button id="cookie-accept" type="button">Godkänn alla</button><button class="cookie-secondary" id="cookie-reject" type="button">Avvisa valfria</button><button class="cookie-secondary" id="cookie-save" type="button">Spara mitt val</button></div><p style="font-size:12px;margin:12px 0 0">Läs vår <a href="integritetspolicy.html">integritetspolicy</a>. <span>Nödvändiga cookies kan inte avaktiveras här.</span></p></section>
-<script>(function(){var key='vallgraven_cookie_consent_v1';var panel=document.getElementById('cookie-panel'),overlay=document.getElementById('cookie-overlay'),optional=document.getElementById('cookie-optional');if(!panel)return;function read(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}function show(){var c=read();optional.checked=!!(c&&c.optional);panel.hidden=false;overlay.hidden=false;}function hide(){panel.hidden=true;overlay.hidden=true;}function save(value){try{localStorage.setItem(key,JSON.stringify({necessary:true,optional:!!value,updated:new Date().toISOString()}))}catch(e){}hide();}document.getElementById('cookie-accept').addEventListener('click',function(){save(true)});document.getElementById('cookie-reject').addEventListener('click',function(){save(false)});document.getElementById('cookie-save').addEventListener('click',function(){save(optional.checked)});document.querySelectorAll('[data-cookie-settings]').forEach(function(b){b.addEventListener('click',show)});if(!read())show();})();</script></body></html>
+<script>(function(){var key='vallgraven_cookie_consent_v1';var panel=document.getElementById('cookie-panel'),overlay=document.getElementById('cookie-overlay'),optional=document.getElementById('cookie-optional');if(!panel)return;function read(){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}function show(){var c=read();optional.checked=!!(c&&c.optional);panel.hidden=false;overlay.hidden=false;}function hide(){panel.hidden=true;overlay.hidden=true;}function save(value){try{localStorage.setItem(key,JSON.stringify({necessary:true,optional:!!value,updated:new Date().toISOString()}))}catch(e){}hide();}document.getElementById('cookie-accept').addEventListener('click',function(){save(true)});document.getElementById('cookie-reject').addEventListener('click',function(){save(false)});document.getElementById('cookie-save').addEventListener('click',function(){save(optional.checked)});document.querySelectorAll('[data-cookie-settings]').forEach(function(b){b.addEventListener('click',show)});if(!read())show();})();</script><script>
+(() => {
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('contact-status');
+  const email = document.getElementById('contact-email');
+  const copy = document.getElementById('contact-copy');
+  const copyText = document.getElementById('contact-copy-text');
+  const submit = form.querySelector('button[type="submit"]');
+  const recipient = email.getAttribute('href');
+  copy.hidden = false;
+
+  function draft() {
+    const data = new FormData(form);
+    const fields = [
+      ['Namn', 'name'],
+      ['E-post', 'email'],
+      ['Telefonnummer', 'phone'],
+      ['Önskar bli kontaktad', 'wants_contact'],
+      ['Meddelande', 'message']
+    ];
+    return fields.flatMap(([label, key]) => {
+      const value = data.get(key);
+      return value ? [label + ': ' + value] : [];
+    }).join('\r\n\r\n').replace(/\r?\n/g, '\r\n');
+  }
+
+  email.addEventListener('click', () => {
+    email.href = recipient + '?subject=' + encodeURIComponent('Kontaktförfrågan till Vallgraven')
+      + '&body=' + encodeURIComponent(draft());
+  });
+
+  copy.addEventListener('click', async () => {
+    const message = draft();
+    if (!message) {
+      status.textContent = 'Fyll i formuläret för att kunna kopiera meddelandet.';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(message);
+      copyText.hidden = true;
+      status.textContent = 'Meddelandet har kopierats.';
+    } catch {
+      copyText.value = message;
+      copyText.hidden = false;
+      copyText.focus();
+      copyText.select();
+      status.textContent = 'Kopiera den markerade texten.';
+    }
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = 'Skickar kontaktförfrågan…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    try {
+      const endpoint = new URL(form.action);
+      endpoint.pathname = '/ajax' + endpoint.pathname;
+      const data = Object.fromEntries(new FormData(form));
+      const thanks = data._next;
+      delete data._next;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error('FormSubmit HTTP error');
+      const result = await response.json();
+      if (result?.success !== true && result?.success !== 'true') throw new Error('Unconfirmed submission');
+      window.location.assign(thanks);
+    } catch {
+      status.textContent = 'Vi kunde inte bekräfta att formuläret skickades. Texten finns kvar. Ni kan skicka den via e-post eller kopiera den.';
+    } finally {
+      clearTimeout(timeout);
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+</body></html>
