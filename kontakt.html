@@ -226,7 +226,7 @@ footer.service-footer .footer-contact a:visited {
 <button class="submit" type="submit">Skicka kontaktförfrågan</button>
 <p class="notice">* Obligatoriska fält.</p>
 <p id="contact-status" role="status"></p>
-<p><a id="contact-email" href="mailto:info@vallgraven.nu">Skicka via e-post</a> <button id="contact-copy" type="button" hidden>Kopiera meddelandet</button></p>
+<p id="contact-fallback" hidden><a id="contact-email" href="mailto:info@vallgraven.nu">Skicka via e-post</a> <button id="contact-copy" type="button">Kopiera meddelandet</button></p>
 <textarea id="contact-copy-text" aria-label="Meddelandet att kopiera" readonly hidden></textarea>
 </form></div></section></main>
 <footer class="footer"><div class="foot-inner"><div><span class="brand" style="color:white">VALLGRAVEN<small>GÖTEBORG</small></span><p style="margin-top:22px">Järntorget 8, våning 3, 413 04 Göteborg</p><p class="footer-contact" style="margin:6px 0 14px;line-height:1.9">E-post: <a href="mailto:info@vallgraven.nu">info@vallgraven.nu</a></p></div><div><a class="privacy-link" href="integritetspolicy.html">INTEGRITETSPOLICY</a><button class="cookie-settings-trigger" data-cookie-settings="" style="display:block;margin-top:12px;text-align:left" type="button">Cookieinställningar</button></div></div></footer><div class="cookie-overlay" hidden="" id="cookie-overlay"></div><section aria-labelledby="cookie-title" aria-modal="true" class="cookie-panel" hidden="" id="cookie-panel" role="dialog"><h2 id="cookie-title">Vi värnar er integritet</h2><p>Vi använder nödvändiga funktioner för att webbplatsen ska fungera och för att spara ert val. Ni kan själv välja om ni även vill tillåta valfria cookies. Inga valfria cookies aktiveras innan ni godkänner dem.</p><label class="cookie-choice"><input checked="" disabled="" type="checkbox"/> Nödvändiga – alltid aktiva</label><label class="cookie-choice"><input id="cookie-optional" type="checkbox"/> Valfria cookies – endast med ert godkännande</label><div class="cookie-actions"><button id="cookie-accept" type="button">Godkänn alla</button><button class="cookie-secondary" id="cookie-reject" type="button">Avvisa valfria</button><button class="cookie-secondary" id="cookie-save" type="button">Spara mitt val</button></div><p style="font-size:12px;margin:12px 0 0">Läs vår <a href="integritetspolicy.html">integritetspolicy</a>. <span>Nödvändiga cookies kan inte avaktiveras här.</span></p></section>
@@ -239,7 +239,7 @@ footer.service-footer .footer-contact a:visited {
   const copyText = document.getElementById('contact-copy-text');
   const submit = form.querySelector('button[type="submit"]');
   const recipient = email.getAttribute('href');
-  copy.hidden = false;
+  const fallback = document.getElementById('contact-fallback');
 
   function draft() {
     const data = new FormData(form);
@@ -304,7 +304,8 @@ footer.service-footer .footer-contact a:visited {
       if (result?.success !== true && result?.success !== 'true') throw new Error('Unconfirmed submission');
       window.location.assign(thanks);
     } catch {
-      status.textContent = 'Vi kunde inte bekräfta att formuläret skickades. Texten finns kvar. Ni kan skicka den via e-post eller kopiera den.';
+      fallback.hidden = false;
+    status.textContent = 'Vi kunde inte bekräfta att formuläret skickades. Texten finns kvar. Ni kan skicka den via e-post eller kopiera den.';
     } finally {
       clearTimeout(timeout);
       submit.disabled = false;
