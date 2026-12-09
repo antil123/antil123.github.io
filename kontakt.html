@@ -214,16 +214,14 @@ footer.service-footer .footer-contact a:visited {
 <header><a class="brand" href="index.html">VALLGRAVEN<small>GÖTEBORG</small></a><button aria-label="Visa meny" class="mobile-menu" onclick="document.querySelector('.links').classList.toggle('open')">☰ Meny</button><nav aria-label="Huvudmeny" class="links"><a href="index.html#helheten">Vår tanke</a><div class="nav-item has-submenu"><a aria-haspopup="true" href="index.html#dokument">Tjänster</a><div aria-label="Tjänster" class="submenu documents-submenu"><div class="submenu-group"><a class="submenu-heading" href="index.html#familj-och-privatliv">Familj och privatliv</a><a href="testamente.html">Testamente</a><a href="framtidsfullmakt.html">Framtidsfullmakt</a><a href="aktenskapsforord.html">Äktenskapsförord</a><a href="samboavtal.html">Samboavtal</a><a href="gavobrev-for-los-egendom.html">Gåvobrev</a><a href="gavobrev-for-fast-egendom.html">Fastighet- och bostadsrättsgåva</a><a href="skuldebrev.html">Skuldebrev</a><a href="regressavtal.html">Regressavtal</a><a href="samaganderattsavtal.html">Samäganderättsavtal</a><a href="nyttjanderattsavtal-for-fastighet.html">Nyttjanderättsavtal</a><a href="bodelning-under-aktenskap.html">Bodelning under äktenskap</a><a href="dokumentforvaring.html">Dokumentförvaring</a><a href="dodsbo-och-arvskifte.html">Dödsbo och arvskifte</a></div><div class="submenu-group"><a class="submenu-heading" href="index.html#foretag-och-agare">Företag och ägare</a><a href="aktieagaravtal-och-kompanjonsavtal.html">Aktieägaravtal och kompanjonsavtal</a><a href="aktieoverlatelseavtal.html">Aktieöverlåtelseavtal</a><a href="agar-och-generationsskifte.html">Ägar- och generationsskifte</a><a href="nyckelpersoner-och-agarrisker.html">Nyckelpersoner och ägarrisker</a></div><div class="submenu-group"><a class="submenu-heading" href="index.html#pensioner-forsakringar-efterlevandeskydd">Pensioner, försäkringar och efterlevandeskydd</a><a href="efterlevandeskydd.html">Efterlevandeskydd och förmånstagarförordnanden</a><a href="pension-och-uttagsplanering.html">Pension och uttagsplanering</a><a href="forsakringar-och-tillgangar.html">Försäkringar och tillgångar</a></div></div></div><div class="nav-item has-submenu"><a aria-haspopup="true" href="index.html#paket">Våra paket</a><div aria-label="Våra paket" class="submenu packages-submenu"><a href="index.html#trygghetspaketet">Trygghetspaketet</a><a href="index.html#familjeskyddspaketet">Familjeskyddspaketet</a><a href="index.html#foretagarpaketet">Företagarpaketet</a></div></div><div class="nav-item has-submenu"><a aria-haspopup="true" href="om-oss.html">Om oss</a><div class="submenu"><a href="samarbeten.html">Samarbeten</a><a href="hitta-oss.html">Hitta oss</a></div></div><a class="btn" href="kontakt.html">Kontakta oss</a></nav></header>
 <main id="innehall"><section class="contact-hero"><div class="container"><a class="service-back" href="index.html#kontakt">&#8592; Tillbaka</a><span class="eyebrow">Välkomna till Vallgraven</span><h1>Låt oss börja med ett samtal.</h1><p>Berätta gärna kort om vad ni funderar på. Ni väljer själva hur mycket ni vill dela med er av och om ni efter kontakten vill boka in ett möte.</p></div></section>
 <section class="form-section"><div class="container form-layout"><div class="form-intro"><span class="eyebrow">Kontakta oss</span><h2>Vad vill ni värna?</h2><p>Berätta gärna kort om er situation. Vi kontaktar er därefter för att boka in ett personligt möte.</p></div>
-<form action="https://formsubmit.co/info@vallgraven.nu" class="contact-form" id="contactForm" method="POST"><input type="hidden" name="_next" value="https://vallgraven.nu/tack.html">
-<input name="_subject" type="hidden" value="Ny kontaktförfrågan – Vallgraven Göteborg"/>
-<input name="_template" type="hidden" value="table"/>
-<input aria-hidden="true" autocomplete="off" name="_honey" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" tabindex="-1" type="text"/>
+<form action="https://api.jotform.com/form-backend/submit" class="contact-form" id="contactForm" method="POST">
 <div class="field"><label for="name">Namn *</label><input autocomplete="name" id="name" name="name" required=""/></div>
 <div class="field"><label for="email">E-post *</label><input autocomplete="email" id="email" name="email" required="" type="email"/></div>
 <div class="field"><label for="phone">Telefonnummer</label><input autocomplete="tel" id="phone" name="phone" type="tel"/></div>
 <div class="field"><label for="message">Meddelande *</label><textarea id="message" name="message" placeholder="Skriv gärna lite om vad ni behöver hjälp med…" required=""></textarea><div class="hint">Undvik att lämna personnummer, känsliga personuppgifter eller andra uppgifter av konfidentiell karaktär i kontaktformuläret.</div><div class="hint">Meddelandefältet kan göras större genom att dra i hörnet.</div></div>
 <label class="consent"><input id="wantsContact" name="wants_contact" required="" type="checkbox" value="Ja"/><span>Jag är intresserad av att bli kontaktad av Vallgraven med anledning av mitt meddelande. *</span></label>
-<button class="submit" type="submit">Skicka kontaktförfrågan</button>
+<button class="submit" type="submit" disabled>Skicka kontaktförfrågan</button>
+<noscript><p>Skicka er kontaktförfrågan till <a href="mailto:info@vallgraven.nu">info@vallgraven.nu</a>.</p></noscript>
 <p class="notice">* Obligatoriska fält.</p>
 <p id="contact-status" role="status"></p>
 <p id="contact-fallback" hidden><a id="contact-email" href="mailto:info@vallgraven.nu">Skicka via e-post</a> <button id="contact-copy" type="button">Kopiera meddelandet</button></p>
@@ -240,6 +238,8 @@ footer.service-footer .footer-contact a:visited {
   const submit = form.querySelector('button[type="submit"]');
   const recipient = email.getAttribute('href');
   const fallback = document.getElementById('contact-fallback');
+  const submissionKey = 'fb1.eyJ2ZXJzaW9uIjoxLCJmb3JtX2lkIjoiMjYzNDIzOTY4MDkzMDYyIiwidXNlcm5hbWUiOiJhbnRvbmFsbWVuIiwid2Vic2l0ZV9pZCI6InZhbGxncmF2ZW4tbnUta29udGFrdCIsImZpZWxkcyI6W3sibmFtZSI6Im5hbWUiLCJsYWJlbCI6Ik5hbW4iLCJxaWQiOiIyIiwidHlwZSI6InRleHQiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoiZW1haWwiLCJsYWJlbCI6IkUtcG9zdCIsInFpZCI6IjMiLCJ0eXBlIjoiZW1haWwiLCJyZXF1aXJlZCI6dHJ1ZX0seyJuYW1lIjoicGhvbmUiLCJsYWJlbCI6IlRlbGVmb25udW1tZXIiLCJxaWQiOiI0IiwidHlwZSI6InBob25lIiwicmVxdWlyZWQiOmZhbHNlfSx7Im5hbWUiOiJtZXNzYWdlIiwibGFiZWwiOiJNZWRkZWxhbmRlIiwicWlkIjoiNSIsInR5cGUiOiJ0ZXh0YXJlYSIsInJlcXVpcmVkIjp0cnVlfSx7Im5hbWUiOiJ3YW50c19jb250YWN0IiwibGFiZWwiOiJcdTAwZDZuc2thciBibGkga29udGFrdGFkIiwicWlkIjoiNiIsInR5cGUiOiJtdWx0aXBsZV9jaG9pY2UiLCJyZXF1aXJlZCI6dHJ1ZSwib3B0aW9ucyI6WyJKYWcgXHUwMGU0ciBpbnRyZXNzZXJhZCBhdiBhdHQgYmxpIGtvbnRha3RhZCBhdiBWYWxsZ3JhdmVuIG1lZCBhbmxlZG5pbmcgYXYgbWl0dCBtZWRkZWxhbmRlLiJdfV19.eec12f4e1623c5c0bf4c78a43bb24a295db04e2dc300f387fd624b3346f7b819';
+  const contactOption = 'Jag är intresserad av att bli kontaktad av Vallgraven med anledning av mitt meddelande.';
 
   function draft() {
     const data = new FormData(form);
@@ -288,29 +288,35 @@ footer.service-footer .footer-contact a:visited {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const endpoint = new URL(form.action);
-      endpoint.pathname = '/ajax' + endpoint.pathname;
-      const data = Object.fromEntries(new FormData(form));
-      const thanks = data._next;
-      delete data._next;
-      const response = await fetch(endpoint, {
+      const fields = new FormData(form);
+      const data = {
+        name: fields.get('name'),
+        email: fields.get('email'),
+        phone: fields.get('phone'),
+        message: fields.get('message'),
+        wants_contact: fields.has('wants_contact') ? [contactOption] : []
+      };
+      const response = await fetch(form.action, {
         method: 'POST',
         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify(data),
+        body: JSON.stringify({submission_key: submissionKey, data}),
         signal: controller.signal
       });
-      if (!response.ok) throw new Error('FormSubmit HTTP error');
+      if (!response.ok) throw new Error('Jotform HTTP error');
       const result = await response.json();
-      if (result?.success !== true && result?.success !== 'true') throw new Error('Unconfirmed submission');
-      window.location.assign(thanks);
+      if (result?.responseCode !== 200 || result.content?.success !== true) {
+        throw new Error('Unconfirmed submission');
+      }
+      window.location.assign('tack.html');
     } catch {
       fallback.hidden = false;
-    status.textContent = 'Vi kunde inte bekräfta att formuläret skickades. Texten finns kvar. Ni kan skicka den via e-post eller kopiera den.';
+      status.textContent = 'Vi kunde inte bekräfta att formuläret skickades. Texten finns kvar. Ni kan skicka den via e-post eller kopiera den.';
     } finally {
       clearTimeout(timeout);
       submit.disabled = false;
     }
   });
+  submit.disabled = false;
 })();
 </script>
 </body></html>
